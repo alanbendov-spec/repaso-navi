@@ -36,6 +36,8 @@ main{max-width:820px;margin:0 auto;padding:18px}
 ul.wr{padding-right:20px}
 ul.wr li{margin-bottom:8px}
 .tip{background:#eef4ff;border-radius:12px;padding:10px 14px;font-size:17px;margin-top:12px}
+.es{direction:ltr;text-align:left;color:#475467;font-size:.85em;font-weight:400;margin-top:4px;display:block}
+.fb.learn{background:#eef4ff;border:2px solid var(--acc)}
 ltr,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 </style>
 </head>
@@ -45,6 +47,7 @@ ltr,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
   <div class="prog" id="prog"></div>
 </header>
 <main id="app"></main>
+<script src="es.js"></script>
 <script>
 const ITEMS=[
 {n:"1",ctx:"אחרי מות יהושע, בני ישראל רצו להמשיך לכבוש את ארץ כנען. הם רצו לדעת איזה שבט יילחם ראשון.",
@@ -148,61 +151,74 @@ let queue=[],pos=0,round=1,firstTry={},wrongThisRound=[],started=Date.now();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const send=(p,d)=>{try{const L=JSON.parse(localStorage.getItem('navi_log')||'[]');L.push({p,...d,t:new Date().toISOString()});localStorage.setItem('navi_log',JSON.stringify(L))}catch(e){}if(location.protocol==='https:')return;try{fetch('/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(e){}};
 const esc=s=>s.replace(/</g,'&lt;');
-function start(){queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];started=Date.now();send('inicio',{alumno:'Yehuda',tema:'Shoftim 1-5'});show()}
-function setProg(){prog.innerHTML=`<span class="ltr">${pos+1} / ${queue.length}</span>`+(round>1?` · סבב ${round}`:'')}
+let mode='study',studied={},seenCh={};
+const esb=t=>`<div class="es">${esc(t)}</div>`;
+function start(m){mode=m||mode;queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];studied={};seenCh={};started=Date.now();send('inicio',{alumno:'Yehuda',tema:'Shoftim 1-5',modo:mode});show()}
+function setProg(){prog.innerHTML=`<span class="ltr">${pos+1} / ${queue.length}</span>`+(round>1?` · סבב ${round}`:'')+(mode==='study'&&round===1?' · 📖 לומדים':'')}
 function show(){
  if(pos>=queue.length) return endRound();
- setProg();const it=ITEMS[queue[pos]];
- let h=`<div class="card"><div class="ctx"><b>רקע</b>${esc(it.ctx)}</div><div class="qn">שאלה ${it.n} מתוך 17</div><div class="q">${esc(it.q)}</div>`;
- if(it.type==='order'){
-  h+=`<div id="opts">`+shuffle(it.a.map((t,k)=>({t,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join('')+`</div><div class="row"><button class="btn ghost" id="reset">להתחיל מחדש</button><button class="btn ghost" id="idk">לא יודע</button></div>`;
- }else{
-  h+=`<div id="opts">`+shuffle(it.a.map((t,k)=>({t,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join('')+`</div><div class="row"><button class="btn ghost" id="idk">לא יודע</button></div>`;
- }
- h+=`<div id="fb"></div></div>`;app.innerHTML=h;window.scrollTo(0,0);
+ setProg();const it=ITEMS[queue[pos]],E=ES[it.id],ch=CHOF[it.id];
+ if(mode==='study'&&round===1&&!seenCh[ch]){seenCh[ch]=1;
+  app.innerHTML=`<div class="card"><div class="qn">📖 קודם קוראים את הסיפור · Primero lee la historia</div><div class="ctx" style="font-size:21px">${esc(CH[ch].he)}${esb(CH[ch].es)}</div><div class="row"><button class="btn" id="ok">הבנתי, ממשיכים ← Entendí</button></div></div>`;
+  window.scrollTo(0,0);document.getElementById('ok').onclick=show;return}
+ if(mode==='study'&&round===1&&!studied[it.id]){
+  const ans=it.type==='order'?it.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(it.a[0]);
+  const ansEs=it.type==='order'?E.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(E.a[0]);
+  app.innerHTML=`<div class="card"><div class="qn">📖 לומדים את שאלה ${it.n} · Aprendemos la pregunta ${it.n}</div><div class="ctx"><b>רקע · Contexto</b>${esc(it.ctx)}${esb(E.c)}</div><div class="q">${esc(it.q)}${esb(E.q)}</div><div class="fb learn"><h3>✍️ התשובה · La respuesta</h3><b>${ans}</b><div class="es"><b>${ansEs}</b></div><p><b>למה?</b> ${esc(it.why)}</p><div class="es"><b>¿Por qué?</b> ${esc(E.w)}</div><div class="src">מקור: ${it.src}</div></div><div class="tip">קרא את התשובה בקול פעמיים, ואז נסה לבד · Lee la respuesta en voz alta dos veces y después inténtalo solo</div><div class="row"><button class="btn" id="try">עכשיו אני מנסה ← Ahora intento yo</button></div></div>`;
+  window.scrollTo(0,0);document.getElementById('try').onclick=()=>{studied[it.id]=1;show()};return}
+ let h=`<div class="card"><div class="ctx"><b>רקע · Contexto</b>${esc(it.ctx)}${esb(E.c)}</div><div class="qn">שאלה ${it.n} מתוך 17</div><div class="q">${esc(it.q)}${esb(E.q)}</div>`;
+ h+=`<div id="opts">`+shuffle(it.a.map((t,k)=>({t,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}<span class="es">${esc(E.a[o.k])}</span></button>`).join('')+`</div><div class="row">`+(it.type==='order'?`<button class="btn ghost" id="reset">להתחיל מחדש · De nuevo</button>`:`<button class="btn ghost" id="hint">💡 עזרה · Ayuda</button>`)+`<button class="btn ghost" id="idk">לא יודע · No sé</button></div><div id="fb"></div></div>`;
+ app.innerHTML=h;window.scrollTo(0,0);
  const btns=[...app.querySelectorAll('.opt')];
  if(it.type==='order'){
   let seq=[];
   btns.forEach(b=>b.onclick=()=>{if(b.disabled)return;seq.push(+b.dataset.k);b.disabled=true;b.insertAdjacentHTML('afterbegin',`<span class="num">${seq.length}</span>`);
-   if(seq.length===4){const ok=seq.every((v,i)=>v===i);finish(it,ok,seq.join(','),btns)}});
+   if(seq.length===4){finish(it,seq.every((v,i)=>v===i),seq.join(','),btns)}});
   document.getElementById('reset').onclick=()=>show();
  }else{
   btns.forEach(b=>b.onclick=()=>finish(it,b.dataset.k==='0',it.a[+b.dataset.k],btns,b));
+  document.getElementById('hint').onclick=e=>{let n=0;shuffle(btns).forEach(b=>{if(b.dataset.k!=='0'&&n<2&&!b.disabled){b.disabled=true;b.style.opacity=.3;n++}});e.target.disabled=true;hinted[it.id]=1};
  }
  document.getElementById('idk').onclick=()=>finish(it,false,'לא יודע',btns);
 }
+let hinted={};
 function finish(it,ok,chosen,btns,clicked){
+ const E=ES[it.id];
  btns.forEach(b=>b.disabled=true);
- if(it.type==='order'){btns.forEach(b=>{b.classList.add(ok?'ok':'bad')})}
- else{btns.forEach(b=>{if(b.dataset.k==='0')b.classList.add('ok')});if(clicked&&!ok)clicked.classList.add('bad')}
+ if(it.type==='order'){btns.forEach(b=>b.classList.add(ok?'ok':'bad'))}
+ else{btns.forEach(b=>{if(b.dataset.k==='0'){b.classList.add('ok');b.style.opacity=1}});if(clicked&&!ok)clicked.classList.add('bad')}
  if(!(it.id in firstTry))firstTry[it.id]=ok;
  if(!ok)wrongThisRound.push(it.id);
- send('respuesta',{alumno:'Yehuda',ronda:round,pregunta:it.n,texto:it.q,correcta:ok,eligio:chosen});
+ send('respuesta',{alumno:'Yehuda',modo:mode,ronda:round,pregunta:it.n,texto:it.q,correcta:ok,ayuda:!!hinted[it.id],eligio:chosen});
  const right=it.type==='order'?it.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(it.a[0]);
+ const rightEs=it.type==='order'?E.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(E.a[0]);
+ const exp=`<p><b>למה?</b> ${esc(it.why)}</p><div class="es"><b>¿Por qué?</b> ${esc(E.w)}</div><div class="src">מקור: ${it.src}</div>`;
  document.getElementById('fb').innerHTML=ok
-  ?`<div class="fb ok"><h3>✅ נכון! כל הכבוד</h3>${esc(it.why)}<div class="src">מקור: ${it.src}</div></div>`
-  :`<div class="fb bad"><h3>❌ לא נכון. התשובה הנכונה:</h3><b>${right}</b><p><b>למה?</b> ${esc(it.why)}</p><div class="src">מקור: ${it.src}</div></div>`;
- document.getElementById('fb').insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="next">הבא ←</button></div>`);
+  ?`<div class="fb ok"><h3>✅ נכון! כל הכבוד · ¡Muy bien!</h3>${exp}</div>`
+  :`<div class="fb bad"><h3>❌ לא נכון. התשובה הנכונה · La respuesta correcta:</h3><b>${right}</b><div class="es"><b>${rightEs}</b></div>${exp}</div>`;
+ document.getElementById('fb').insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="next">הבא ← Siguiente</button></div>`);
  const nx=document.getElementById('next');nx.onclick=()=>{pos++;show()};nx.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function endRound(){
  const total=ITEMS.length,first=Object.values(firstTry).filter(Boolean).length;
  prog.innerHTML='סיום סבב';
- if(round===1)send('final',{alumno:'Yehuda',correctas_primer_intento:first,total,minutos:Math.round((Date.now()-started)/60000)});
- let h=`<div class="card" style="text-align:center"><h2>${wrongThisRound.length?'כמעט! 💪':'מעולה! 🏆'}</h2><div>בפעם הראשונה ענית נכון על</div><div class="big">${first} / ${total}</div>`;
+ if(round===1)send('final',{alumno:'Yehuda',modo:mode,correctas_primer_intento:first,total,minutos:Math.round((Date.now()-started)/60000)});
+ let h=`<div class="card" style="text-align:center"><h2>${wrongThisRound.length?'כמעט! 💪 ¡Casi!':'מעולה! 🏆 ¡Excelente!'}</h2><div>ענית נכון בפעם הראשונה · Correctas al primer intento</div><div class="big">${first} / ${total}</div>`;
  if(wrongThisRound.length){
   const uniq=[...new Set(wrongThisRound)];
-  h+=`</div><div class="card"><h3>שאלות לתרגל שוב (<span class="ltr">${uniq.length}</span>):</h3><ul class="wr">${uniq.map(i=>`<li>שאלה ${ITEMS[i].n}: ${esc(ITEMS[i].q)}</li>`).join('')}</ul><div class="row"><button class="btn" id="again">לתרגל רק את הטעויות</button><button class="btn ghost" id="all">להתחיל הכל מההתחלה</button></div></div>`;
+  h+=`</div><div class="card"><h3>לתרגל שוב · Para practicar de nuevo (<span class="ltr">${uniq.length}</span>):</h3><ul class="wr">${uniq.map(i=>`<li>שאלה ${ITEMS[i].n}: ${esc(ITEMS[i].q)}${esb(ES[i].q)}</li>`).join('')}</ul><div class="row"><button class="btn" id="again">לתרגל רק את הטעויות · Solo los errores</button><button class="btn ghost" id="all">הכל מההתחלה · Todo de nuevo</button></div></div>`;
   app.innerHTML=h;
   document.getElementById('again').onclick=()=>{queue=shuffle(uniq);pos=0;round++;wrongThisRound=[];show()};
  }else{
-  h+=`<p>ענית נכון על הכל! אתה מוכן למבחן 🎉</p><div class="tip">טיפ: במבחן התשובות נכתבות במילים שלך. נסה להגיד כל תשובה בקול בלי לראות את האפשרויות.</div><div class="row" style="justify-content:center"><button class="btn" id="all">עוד סבב מההתחלה</button></div></div>`;
-  app.innerHTML=h;send('completo',{alumno:'Yehuda',rondas:round});
+  h+=`<p>ענית נכון על הכל! · ¡Respondiste todo bien!</p><div class="tip">עכשיו נסה מצב "לתרגל" בלי לראות קודם את התשובות, ואז להגיד כל תשובה בקול · Ahora prueba el modo "Practicar" sin ver antes las respuestas</div><div class="row" style="justify-content:center"><button class="btn" id="all">לתרגל · Practicar</button></div></div>`;
+  app.innerHTML=h;send('completo',{alumno:'Yehuda',modo:mode,rondas:round});
  }
- document.getElementById('all').onclick=start;
+ document.getElementById('all').onclick=()=>start(wrongThisRound.length?mode:'quiz');
 }
-app.innerHTML=`<div class="card"><h2>שלום יהודה! 👋</h2><p>נעבור על כל 17 השאלות לחזרה של שופטים פרקים א–ה.</p><p>לכל שאלה יש <b>רקע</b> קצר שעוזר להיזכר בסיפור, ואחר כך בוחרים תשובה.<br>אם טעית, תראה את התשובה הנכונה ולמה.</p><p>בסוף נתרגל שוב רק את מה שטעית, עד שהכל נכון ✅</p><div class="row"><button class="btn" id="go">מתחילים!</button></div></div>`;
-document.getElementById('go').onclick=start;
+app.innerHTML=`<div class="card"><h2>שלום יהודה! 👋 · ¡Hola Iehudá!</h2><p>נלמד את ספר שופטים פרקים א–ה, ונעבור על 17 השאלות של הדף.</p>${esb("Vamos a aprender Shoftim capítulos 1 al 5 y repasar las 17 preguntas de la hoja.")}<div class="row" style="flex-direction:column"><button class="btn" id="study">📖 1. ללמוד מההתחלה · Aprender desde cero</button>${esb("Primero lees la historia de cada capítulo, ves cada pregunta con su respuesta, y después la intentas tú.")}<button class="btn ghost" id="quiz" style="margin-top:12px">✏️ 2. לתרגל · Practicar (ya estudié)</button></div></div>`;
+document.getElementById('study').onclick=()=>start('study');
+document.getElementById('quiz').onclick=()=>start('quiz');
 </script>
+
 </body>
 </html>
