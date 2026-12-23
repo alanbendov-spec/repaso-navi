@@ -149,11 +149,17 @@ ITEMS.forEach((it,i)=>it.id=i);
 const app=document.getElementById('app'),prog=document.getElementById('prog');
 let queue=[],pos=0,round=1,firstTry={},wrongThisRound=[],started=Date.now();
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const send=(p,d)=>{try{const L=JSON.parse(localStorage.getItem('navi_log')||'[]');L.push({p,...d,t:new Date().toISOString()});localStorage.setItem('navi_log',JSON.stringify(L))}catch(e){}if(location.protocol==='https:')return;try{fetch('/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(e){}};
+const EP='https://ntfy.sh/yb-c717606f98fcf0cf';
+const post=(p,d)=>{if(location.protocol!=='https:')return fetch('/'+p,{method:'POST',body:JSON.stringify(d)});return fetch(EP,{method:'POST',body:JSON.stringify({tipo:p,...d})}).then(r=>{if(!r.ok)throw 0})};
+const getLog=()=>{try{return JSON.parse(localStorage.getItem('navi_log')||'[]')}catch(e){return[]}};
+const saveLog=L=>{try{localStorage.setItem('navi_log',JSON.stringify(L))}catch(e){}};
+function flush(){const L=getLog();L.forEach((e,i)=>{if(e.sent)return;post(e.p,{...e,dispositivo:'tel'}).then(()=>{const M=getLog();if(M[i]){M[i].sent=1;saveLog(M)}}).catch(()=>{})})}
+const send=(p,d)=>{const L=getLog();L.push({p,...d,t:new Date().toISOString()});saveLog(L);flush()};
+flush();
 const esc=s=>s.replace(/</g,'&lt;');
 let mode='study',studied={},seenCh={};
 const esb=t=>`<div class="es">${esc(t)}</div>`;
-function start(m){mode=m||mode;queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];studied={};seenCh={};started=Date.now();send('inicio',{alumno:'Yehuda',tema:'Shoftim 1-5',modo:mode});show()}
+function start(m){mode=m||mode;queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];studied={};seenCh={};started=Date.now();send('inicio',{alumno:'Y',tema:'Shoftim 1-5',modo:mode});show()}
 function setProg(){prog.innerHTML=`<span class="ltr">${pos+1} / ${queue.length}</span>`+(round>1?` · סבב ${round}`:'')+(mode==='study'&&round===1?' · 📖 לומדים':'')}
 function show(){
  if(pos>=queue.length) return endRound();
@@ -189,7 +195,7 @@ function finish(it,ok,chosen,btns,clicked){
  else{btns.forEach(b=>{if(b.dataset.k==='0'){b.classList.add('ok');b.style.opacity=1}});if(clicked&&!ok)clicked.classList.add('bad')}
  if(!(it.id in firstTry))firstTry[it.id]=ok;
  if(!ok)wrongThisRound.push(it.id);
- send('respuesta',{alumno:'Yehuda',modo:mode,ronda:round,pregunta:it.n,texto:it.q,correcta:ok,ayuda:!!hinted[it.id],eligio:chosen});
+ send('respuesta',{alumno:'Y',modo:mode,ronda:round,pregunta:it.n,texto:it.q,correcta:ok,ayuda:!!hinted[it.id],eligio:chosen});
  const right=it.type==='order'?it.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(it.a[0]);
  const rightEs=it.type==='order'?E.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(E.a[0]);
  const exp=`<p><b>למה?</b> ${esc(it.why)}</p><div class="es"><b>¿Por qué?</b> ${esc(E.w)}</div><div class="src">מקור: ${it.src}</div>`;
@@ -202,7 +208,7 @@ function finish(it,ok,chosen,btns,clicked){
 function endRound(){
  const total=ITEMS.length,first=Object.values(firstTry).filter(Boolean).length;
  prog.innerHTML='סיום סבב';
- if(round===1)send('final',{alumno:'Yehuda',modo:mode,correctas_primer_intento:first,total,minutos:Math.round((Date.now()-started)/60000)});
+ if(round===1)send('final',{alumno:'Y',modo:mode,correctas_primer_intento:first,total,minutos:Math.round((Date.now()-started)/60000)});
  let h=`<div class="card" style="text-align:center"><h2>${wrongThisRound.length?'כמעט! 💪 ¡Casi!':'מעולה! 🏆 ¡Excelente!'}</h2><div>ענית נכון בפעם הראשונה · Correctas al primer intento</div><div class="big">${first} / ${total}</div>`;
  if(wrongThisRound.length){
   const uniq=[...new Set(wrongThisRound)];
@@ -211,7 +217,7 @@ function endRound(){
   document.getElementById('again').onclick=()=>{queue=shuffle(uniq);pos=0;round++;wrongThisRound=[];show()};
  }else{
   h+=`<p>ענית נכון על הכל! · ¡Respondiste todo bien!</p><div class="tip">עכשיו נסה מצב "לתרגל" בלי לראות קודם את התשובות, ואז להגיד כל תשובה בקול · Ahora prueba el modo "Practicar" sin ver antes las respuestas</div><div class="row" style="justify-content:center"><button class="btn" id="all">לתרגל · Practicar</button></div></div>`;
-  app.innerHTML=h;send('completo',{alumno:'Yehuda',modo:mode,rondas:round});
+  app.innerHTML=h;send('completo',{alumno:'Y',modo:mode,rondas:round});
  }
  document.getElementById('all').onclick=()=>start(wrongThisRound.length?mode:'quiz');
 }
