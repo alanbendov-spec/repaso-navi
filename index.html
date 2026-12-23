@@ -37,6 +37,8 @@ ul.wr{padding-right:20px}
 ul.wr li{margin-bottom:8px}
 .tip{background:#eef4ff;border-radius:12px;padding:10px 14px;font-size:17px;margin-top:12px}
 .es{direction:ltr;text-align:left;color:#475467;font-size:.85em;font-weight:400;margin-top:4px;display:block}
+.noes .es{display:none!important}
+.noes #hint{display:none}
 .fb.learn{background:#eef4ff;border:2px solid var(--acc)}
 ltr,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 </style>
@@ -159,8 +161,8 @@ flush();
 const esc=s=>s.replace(/</g,'&lt;');
 let mode='study',studied={},seenCh={};
 const esb=t=>`<div class="es">${esc(t)}</div>`;
-function start(m){mode=m||mode;queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];studied={};seenCh={};started=Date.now();send('inicio',{alumno:'Y',tema:'Shoftim 1-5',modo:mode});show()}
-function setProg(){prog.innerHTML=`<span class="ltr">${pos+1} / ${queue.length}</span>`+(round>1?` · סבב ${round}`:'')+(mode==='study'&&round===1?' · 📖 לומדים':'')}
+function start(m){mode=m||mode;document.body.classList.toggle('noes',mode==='he');queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];studied={};seenCh={};started=Date.now();send('inicio',{alumno:'Y',tema:'Shoftim 1-5',modo:mode});show()}
+function setProg(){prog.innerHTML=`<span class="ltr">${pos+1} / ${queue.length}</span>`+(round>1?` · סבב ${round}`:'')+(mode==='study'&&round===1?' · 📖 לומדים':'')+(mode==='he'?' · 📝 מבחן':'')}
 function show(){
  if(pos>=queue.length) return endRound();
  setProg();const it=ITEMS[queue[pos]],E=ES[it.id],ch=CHOF[it.id];
@@ -209,7 +211,8 @@ function endRound(){
  const total=ITEMS.length,first=Object.values(firstTry).filter(Boolean).length;
  prog.innerHTML='סיום סבב';
  if(round===1)send('final',{alumno:'Y',modo:mode,correctas_primer_intento:first,total,minutos:Math.round((Date.now()-started)/60000)});
- let h=`<div class="card" style="text-align:center"><h2>${wrongThisRound.length?'כמעט! 💪 ¡Casi!':'מעולה! 🏆 ¡Excelente!'}</h2><div>ענית נכון בפעם הראשונה · Correctas al primer intento</div><div class="big">${first} / ${total}</div>`;
+ const W=[...new Set(wrongThisRound)].map(i=>ITEMS[i].n);const modos={study:'Aprender',quiz:'Practicar',he:'Prueba en hebreo'};const msg=`#repaso-navi Yehuda · ${modos[mode]} · ronda ${round}\nCorrectas al primer intento: ${first}/${total}\nErrores en esta ronda: ${W.length?W.join(', '):'ninguno'}\nMinutos: ${Math.round((Date.now()-started)/60000)}`;const wa=`<div class="row" style="justify-content:center"><a class="btn" style="background:#25D366;text-decoration:none" target="_blank" href="https://wa.me/972534658832?text=${encodeURIComponent(msg)}">📤 לשלוח לאבא · Mandar a papá</a></div>`;
+ let h=`<div class="card" style="text-align:center"><h2>${wrongThisRound.length?'כמעט! 💪 ¡Casi!':'מעולה! 🏆 ¡Excelente!'}</h2><div>ענית נכון בפעם הראשונה · Correctas al primer intento</div><div class="big">${first} / ${total}</div>${wa}`;
  if(wrongThisRound.length){
   const uniq=[...new Set(wrongThisRound)];
   h+=`</div><div class="card"><h3>לתרגל שוב · Para practicar de nuevo (<span class="ltr">${uniq.length}</span>):</h3><ul class="wr">${uniq.map(i=>`<li>שאלה ${ITEMS[i].n}: ${esc(ITEMS[i].q)}${esb(ES[i].q)}</li>`).join('')}</ul><div class="row"><button class="btn" id="again">לתרגל רק את הטעויות · Solo los errores</button><button class="btn ghost" id="all">הכל מההתחלה · Todo de nuevo</button></div></div>`;
@@ -219,11 +222,12 @@ function endRound(){
   h+=`<p>ענית נכון על הכל! · ¡Respondiste todo bien!</p><div class="tip">עכשיו נסה מצב "לתרגל" בלי לראות קודם את התשובות, ואז להגיד כל תשובה בקול · Ahora prueba el modo "Practicar" sin ver antes las respuestas</div><div class="row" style="justify-content:center"><button class="btn" id="all">לתרגל · Practicar</button></div></div>`;
   app.innerHTML=h;send('completo',{alumno:'Y',modo:mode,rondas:round});
  }
- document.getElementById('all').onclick=()=>start(wrongThisRound.length?mode:'quiz');
+ document.getElementById('all').onclick=()=>start(wrongThisRound.length?mode:(mode==='study'?'quiz':'he'));
 }
-app.innerHTML=`<div class="card"><h2>שלום יהודה! 👋 · ¡Hola Iehudá!</h2><p>נלמד את ספר שופטים פרקים א–ה, ונעבור על 17 השאלות של הדף.</p>${esb("Vamos a aprender Shoftim capítulos 1 al 5 y repasar las 17 preguntas de la hoja.")}<div class="row" style="flex-direction:column"><button class="btn" id="study">📖 1. ללמוד מההתחלה · Aprender desde cero</button>${esb("Primero lees la historia de cada capítulo, ves cada pregunta con su respuesta, y después la intentas tú.")}<button class="btn ghost" id="quiz" style="margin-top:12px">✏️ 2. לתרגל · Practicar (ya estudié)</button></div></div>`;
+app.innerHTML=`<div class="card"><h2>שלום יהודה! 👋 · ¡Hola Iehudá!</h2><p>נלמד את ספר שופטים פרקים א–ה, ונעבור על 17 השאלות של הדף.</p>${esb("Vamos a aprender Shoftim capítulos 1 al 5 y repasar las 17 preguntas de la hoja.")}<div class="row" style="flex-direction:column"><button class="btn" id="study">📖 1. ללמוד מההתחלה · Aprender desde cero</button>${esb("Primero lees la historia de cada capítulo, ves cada pregunta con su respuesta, y después la intentas tú.")}<button class="btn ghost" id="quiz" style="margin-top:12px">✏️ 2. לתרגל · Practicar (ya estudié)</button><button class="btn" id="he" style="margin-top:12px;background:#1a7f4b">📝 3. מבחן בעברית בלבד · Prueba solo en hebreo</button>${esb("Como en la prueba de verdad: todo en hebreo, sin español y sin ayuda.")}</div></div>`;
 document.getElementById('study').onclick=()=>start('study');
 document.getElementById('quiz').onclick=()=>start('quiz');
+document.getElementById('he').onclick=()=>start('he');
 </script>
 
 </body>
