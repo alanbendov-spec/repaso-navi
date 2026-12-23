@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חזרה: שופטים א–ה · יהודה</title>
+<style>
+:root{--bg:#f6f3ea;--card:#fff;--ink:#1d2433;--mute:#667085;--ok:#1a7f4b;--okbg:#e6f6ec;--bad:#c0362c;--badbg:#fdecea;--acc:#2f5bd3;--ctx:#fff8e1}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Arial Hebrew","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.55}
+header{background:#1d2433;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .name{font-size:30px;font-weight:800}
+header .sub{font-size:16px;opacity:.8}
+.prog{direction:ltr;font-size:18px;background:#ffffff22;padding:6px 12px;border-radius:999px}
+main{max-width:820px;margin:0 auto;padding:18px}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 2px 10px #0001;margin-bottom:16px}
+.ctx{background:var(--ctx);border-right:6px solid #f2b705;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:18px}
+.ctx b{display:block;font-size:15px;color:#8a6d00;margin-bottom:4px}
+.qn{font-size:15px;color:var(--mute);margin-bottom:6px}
+.q{font-size:24px;font-weight:700;margin-bottom:16px}
+.opt{display:block;width:100%;text-align:right;font-size:20px;padding:14px 16px;margin:8px 0;border:2px solid #d0d5dd;border-radius:14px;background:#fff;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:var(--acc);background:#f0f4ff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt .num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--acc);color:#fff;margin-left:10px;font-weight:700}
+.fb{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:19px}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}
+.fb.bad{background:var(--badbg);border:2px solid var(--bad)}
+.fb h3{margin:0 0 6px;font-size:22px}
+.src{color:var(--mute);font-size:15px;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{font-family:inherit;font-size:20px;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;background:var(--acc);color:#fff;font-weight:700}
+.btn.ghost{background:#e4e7ec;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.big{font-size:44px;font-weight:800;direction:ltr;text-align:center;margin:10px 0}
+ul.wr{padding-right:20px}
+ul.wr li{margin-bottom:8px}
+.tip{background:#eef4ff;border-radius:12px;padding:10px 14px;font-size:17px;margin-top:12px}
+ltr,.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="name">יהודה</div><div class="sub">חזרה למבחן נביא · שופטים פרקים א–ה</div></div>
+  <div class="prog" id="prog"></div>
+</header>
+<main id="app"></main>
+<script>
+const ITEMS=[
+{n:"1",ctx:"אחרי מות יהושע, בני ישראל רצו להמשיך לכבוש את ארץ כנען. הם רצו לדעת איזה שבט יילחם ראשון.",
+ q:"כיצד שאלו בני ישראל את ה' איזה שבט יילחם ראשון?",
+ a:["באורים ותומים – דרך הכהן הגדול","הטילו גורל בין השבטים","שלחו מרגלים לשאול","שאלו את יהושע בחלום"],
+ why:"המצודות מסביר: הם שאלו באורים ותומים, שהיו בחושן של הכהן הגדול. ה' ענה: \"יהודה יעלה\".",src:"שופטים א,א (מצודות) · א,ב"},
+{n:"1",ctx:"ה' ענה לבני ישראל איזה שבט יעלה ראשון למלחמה.",
+ q:"איזה שבט אמר ה' שיעלה ראשון?",a:["יהודה","בנימין","אפרים","לוי"],
+ why:"\"ויאמר ה' יהודה יעלה, הנה נתתי את הארץ בידו\".",src:"א,ב"},
+{n:"2",ctx:"יהודה קיבל את התפקיד להילחם ראשון, אבל הוא לא הלך לבד – הוא פנה לשבט שמעון.",
+ q:"מדוע פנה יהודה דווקא לשבט שמעון שיעזור לו?",
+ a:["כי נחלת שמעון הייתה בתוך נחלת יהודה – לכן עזרו זה לזה לכבוש","כי שמעון היה השבט הכי גדול","כי שמעון ידע את הדרך לכנען","כי יהושע ציווה על שמעון"],
+ why:"יהודה אמר: \"עלה אתי בגורלי ונלחמה בכנעני, והלכתי גם אני אתך בגורלך\". הנחלה של שמעון הייתה בתוך הנחלה של יהודה, וגם שניהם בני לאה, אחים מאותה אמא. לכן כל אחד עוזר לשני לכבוש את החלק שלו.",src:"א,ג"},
+{n:"3",ctx:"אדוני בזק היה מלך כנעני. בני ישראל תפסו אותו וקצצו את בהונות ידיו ורגליו. אז הוא אמר: \"שבעים מלכים בהונות ידיהם ורגליהם מקוצצים היו מלקטים תחת שלחני – כאשר עשיתי כן שילם לי אלוקים\".",
+ q:"כיצד מכנים חז\"ל את מה שקרה לאדוני בזק?",
+ a:["מידה כנגד מידה","מצווה גוררת מצווה","מעשה אבות סימן לבנים","כל ישראל ערבים זה לזה"],
+ why:"הוא עשה דבר רע לשבעים מלכים, וקיבל בדיוק את אותו העונש. ה' מעניש באותה \"מידה\" שהאדם עשה.",src:"א,ז"},
+{n:"3",ctx:"אדוני בזק אמר: \"___ מלכים בהונות ידיהם ורגליהם מקוצצים...\"",
+ q:"לכמה מלכים קיצץ אדוני בזק את הבהונות?",a:["70","7","40","12"],
+ why:"\"שבעים מלכים\".",src:"א,ז"},
+{n:"4",ctx:"בני יוסף רצו לכבוש את העיר לוז (שנקראת גם בית אל), אבל לא ידעו איפה הכניסה לעיר.",
+ q:"כיצד גילו בני יוסף את פתח הכניסה לעיר לוז?",
+ a:["ראו איש יוצא מהעיר וביקשו שיראה להם את הכניסה, ובתמורה הבטיחו להציל אותו ואת משפחתו","חפרו מנהרה מתחת לחומה","ה' אמר להם בחלום","חיכו עד שהשער נפתח בבוקר"],
+ why:"הם אמרו לאיש: \"הראנו נא את מבוא העיר ועשינו עמך חסד\". האיש הראה להם, הם כבשו את העיר, ואותו ואת כל משפחתו שלחו לחופשי.",src:"א,כד–כו"},
+{n:"5",ctx:"בפרק ב מסופר על הדור של יהושע ועל הדור שבא אחריו.",
+ q:"מה ההבדל בין התקופה של יהושע והזקנים לבין הדורות שבאו אחריהם?",
+ a:["הדור של יהושע ראה את הניסים של ה' ועבד את ה'. הדור הבא לא ידע את ה' ולא ראה את מעשיו, ועבד עבודה זרה","הדור של יהושע חטא, והדור הבא עשה תשובה","שני הדורות עבדו את ה' באותה מידה","הדור הבא היה חזק יותר במלחמה"],
+ why:"\"ויעבדו העם את ה' כל ימי יהושע וכל ימי הזקנים... אשר ראו את כל מעשה ה' הגדול\". אחריהם קם \"דור אחר אשר לא ידעו את ה' וגם את המעשה אשר עשה לישראל\".",src:"ב,ז–י"},
+{n:"6",type:"order",ctx:"⭐ שאלת חובה! מפרק ב פסוק יא מתחיל \"המעגל\" של ספר שופטים: סיפור שחוזר שוב ושוב בכל הספר.",
+ q:"לחץ על 4 השלבים של המעגל לפי הסדר הנכון:",
+ a:["חטא – בני ישראל עושים הרע ועובדים עבודה זרה","עונש – ה' נותן אותם ביד אויב ששולט בהם","צעקה – בני ישראל צועקים אל ה' מתוך הצרה","ישועה – ה' מקים שופט שמושיע אותם, והארץ שקטה"],
+ why:"חטא ← עונש ← צעקה ← ישועה. ואחרי שהשופט מת, הם חוטאים שוב והמעגל מתחיל מחדש! טיפ לזכור: ח-ע-צ-י.",src:"ב,יא–יט"},
+{n:"6",ctx:"המעגל של ספר שופטים: חטא ← עונש ← צעקה ← ישועה...",
+ q:"מה קורה אחרי שהשופט מת?",
+ a:["בני ישראל חוזרים לחטוא, והמעגל מתחיל מחדש","בני ישראל ממנים מלך","הארץ שקטה לתמיד","ה' מגרש את כל הגויים"],
+ why:"\"והיה במות השופט ישובו והשחיתו מאבותם\". לכן קוראים לזה מעגל.",src:"ב,יט"},
+{n:"7",ctx:"ה' לא גירש את כל שבעת העמים מהארץ, וחלק מהם נשארו בארץ ישראל.",
+ q:"מדוע השאיר ה' חלק מהעמים בארץ? (בחר את התשובה המלאה)",
+ a:["כדי לנסות את ישראל אם ילכו בדרך ה', וכדי ללמד את הדורות החדשים מלחמה","כי יהושע שכח לכבוש אותם","כי בני ישראל רצו לעשות איתם שלום","כי לא היה מקום בארץ לכל בני ישראל"],
+ why:"\"למען נסות בם את ישראל השומרים הם את דרך ה'\" (ב,כב), ו\"רק למען דעת דורות בני ישראל ללמדם מלחמה\" (ג,ב). וזה גם עונש, כי בני ישראל עברו על הברית (ב,כ).",src:"ב,כ–כג · ג,א–ב"},
+{n:"8",ctx:"בני ישראל חטאו, וה' מכר אותם ביד כושן רשעתיים מלך ארם, 8 שנים.",
+ q:"איזה שופט (נביא) גבר על כושן רשעתיים מלך ארם?",
+ a:["עתניאל בן קנז","אהוד בן גרא","ברק בן אבינועם","שמגר בן ענת"],
+ why:"\"ויקם ה' מושיע לבני ישראל... את עתניאל בן קנז אחי כלב הקטן ממנו... ותהי עליו רוח ה'\".",src:"ג,ט–י"},
+{n:"9",ctx:"השופט השני היה אהוד בן גרא משבט בנימין. הוא הכין לעצמו נשק מיוחד.",
+ q:"מהי \"חרב של שני פיות\"?",
+ a:["חרב חדה משני הצדדים","שתי חרבות קשורות יחד","חרב עם שתי ידיות","חרב ארוכה במיוחד"],
+ why:"\"פה\" של חרב הוא הצד החד שלה. לחרב של אהוד היו שני צדדים חדים, והיא הייתה קצרה: \"גומד ארכה\".",src:"ג,טז"},
+{n:"9",ctx:"על אהוד בן גרא כתוב: \"איש אטר יד ימינו\".",
+ q:"מיהו \"איש אטר יד ימינו\"?",
+ a:["איש שלא יכול להשתמש היטב ביד ימין, ולכן עובד ביד שמאל (שמאלי)","איש עם יד ימין חזקה במיוחד","איש שאסור לו להילחם","איש שהיה עיוור"],
+ why:"\"אטר\" פירושו סגור. יד ימינו של אהוד הייתה \"סגורה\", ולכן הוא השתמש ביד שמאל.",src:"ג,טו"},
+{n:"10",ctx:"אהוד הביא מנחה (מתנה) לעגלון מלך מואב, ונכנס אליו עם החרב בסתר.",
+ q:"כיצד הצליח אהוד לגרום שלא יתפסו את החרב שלו?",
+ a:["חגר את החרב מתחת לבגדיו על ירך ימין. שם לא בדקו, כי כולם נושאים חרב בצד שמאל","החביא את החרב בתוך המתנה","נתן לשומרים שוחד","נכנס בלילה כשכולם ישנו"],
+ why:"\"ויחגור אותה מתחת למדיו על ירך ימינו\". מי שעובד ביד ימין שם את החרב בצד שמאל כדי לשלוף אותה. אהוד היה שמאלי, ולכן שם אותה בצד ימין, והשומרים לא חשדו. וגם החרב הייתה קצרה, כך שלא בלטה.",src:"ג,טו–יז ובמצודות"},
+{n:"11",ctx:"אהוד נכנס לעליית הקיץ של המלך ותקע בו את החרב. כתוב שהשומן סגר על החרב.",
+ q:"איזה מלך היה \"איש בריא מאד\" (שמן מאוד)?",
+ a:["עגלון מלך מואב","יבין מלך כנען","כושן רשעתיים מלך ארם","אדוני בזק"],
+ why:"\"ועגלון איש בריא מאד\".",src:"ג,יז"},
+{n:"12",ctx:"אחרי מות אהוד, ה' מכר את ישראל ביד יבין מלך כנען, שמלך בחצור, 20 שנה.",
+ q:"מי היה שר הצבא של יבין מלך כנען?",
+ a:["סיסרא","ברק","עגלון","חבר הקיני"],
+ why:"\"ושר צבאו סיסרא, והוא יושב בחרושת הגויים\".",src:"ד,ב"},
+{n:"12",ctx:"לסיסרא היה צבא חזק מאוד עם רכבי ברזל (כמו טנקים של אז).",
+ q:"כמה רכבי ברזל היו לסיסרא?",a:["900","90","9000","300"],
+ why:"\"כי תשע מאות רכב ברזל לו\".",src:"ד,ג"},
+{n:"13",ctx:"דבורה הנביאה שפטה את ישראל, וישבה תחת תומר דבורה בין הרמה ובין בית אל.",
+ q:"מדוע נקראה דבורה \"אשת לפידות\"?",
+ a:["רש\"י: כי הייתה עושה פתילות (לפידים) למקדש. מצודות: כי כך היה שם בעלה, לפידות","כי הייתה מדליקה אש על ההרים","כי נולדה בעיר לפידות","כי הייתה לה חרב בוערת"],
+ why:"לפיד הוא אש או נר. רש\"י: \"שהייתה עושה פתילות למקדש\". מצודות: \"כן היה שם בעלה\". במבחן צריך לכתוב לפחות פירוש אחד!",src:"ד,ד ברש\"י ובמצודות"},
+{n:"14",ctx:"דבורה קראה לברק בן אבינועם ואמרה לו בשם ה' לצאת למלחמה נגד סיסרא.",
+ q:"לאן עלה ברק עם 10,000 הלוחמים מבני ישראל?",
+ a:["הר תבור","הר הכרמל","הר סיני","הר הזיתים"],
+ why:"\"לך ומשכת בהר תבור ולקחת עמך עשרת אלפים איש מבני נפתלי ומבני זבולון\".",src:"ד,ו"},
+{n:"15",ctx:"ברק אמר לדבורה: \"אם תלכי עמי והלכתי\". דבורה הסכימה, אבל ניבאה: \"כי ביד אשה ימכר ה' את סיסרא\".",
+ q:"מי האישה שהרגה את סיסרא?",
+ a:["יעל אשת חבר הקיני","דבורה הנביאה","רחב","אשת עגלון"],
+ why:"סיסרא ברח ברגליו לאוהל של יעל אשת חבר הקיני, כי היה שלום בין יבין לבית חבר הקיני.",src:"ד,יז"},
+{n:"15",ctx:"סיסרא ברח מהמלחמה והגיע לאוהל של יעל.",
+ q:"כיצד הצליחה יעל להכניע את סיסרא?",
+ a:["הזמינה אותו לאוהל, כיסתה אותו בשמיכה ונתנה לו חלב. כשנרדם, תקעה יתד האוהל ברקתו (בצד הראש)","הרעילה את המים שלו","קראה לברק שיתפוס אותו","נלחמה בו בחרב מול כולם"],
+ why:"סיסרא ביקש מים, והיא נתנה לו חלב (שמרדים). הוא נרדם מעייפות, והיא לקחה יתד אוהל ופטיש (מקבת) ותקעה אותה ברקתו.",src:"ד,יח–כא"},
+{n:"16",ctx:"לסיסרא היו 900 רכבי ברזל, נשק חזק מאוד. אבל ה' עשה ניסים, ושירת דבורה בפרק ה מספרת עליהם.",
+ q:"אילו ניסים עשה ה' כדי שרכבי הברזל לא יעזרו לסיסרא?",
+ a:["\"מן שמים נלחמו הכוכבים\": חום גדול חימם את הברזל, החיילים ירדו להתקרר בנחל קישון, ו\"נחל קישון גרפם\" – הנחל סחף אותם","ה' שלח ברד שהרס את הרכבים","הים נבקע והרכבים טבעו","הסוסים ברחו לפני המלחמה"],
+ why:"\"מן שמים נלחמו הכוכבים, ממסלותם נלחמו עם סיסרא. נחל קישון גרפם\". חז\"ל מסבירים שהכוכבים חיממו את הברזל, החיילים ירדו לקישון להתקרר, והנחל שטף אותם. וגם \"ויהם ה' את סיסרא\": ה' בלבל אותם (ד,טו). כדאי לבדוק מה המורה הסביר בכיתה.",src:"ה,כ–כב ובמצודות"},
+{n:"17",ctx:"אחרי כל ישועה כתוב: \"ותשקט הארץ\". כמה שנים? טיפ: 40 – 80 – 40.",
+ q:"כמה שנים \"שקטה הארץ\" אחרי ניצחון עתניאל בן קנז?",a:["40","80","20","8"],
+ why:"\"ותשקט הארץ ארבעים שנה\".",src:"ג,יא"},
+{n:"17",ctx:"טיפ: עתניאל 40, אהוד 80, דבורה וברק 40.",
+ q:"כמה שנים \"שקטה הארץ\" אחרי ניצחון אהוד בן גרא?",a:["80","40","18","20"],
+ why:"\"ותשקט הארץ שמונים שנה\". (18 שנה זה כמה זמן עבדו את עגלון.)",src:"ג,ל"},
+{n:"17",ctx:"טיפ: עתניאל 40, אהוד 80, דבורה וברק 40.",
+ q:"כמה שנים \"שקטה הארץ\" אחרי ניצחון דבורה וברק?",a:["40","80","20","7"],
+ why:"\"ותשקט הארץ ארבעים שנה\". (20 שנה זה כמה זמן יבין לחץ על ישראל.)",src:"ה,לא"}
+];
+ITEMS.forEach((it,i)=>it.id=i);
+const app=document.getElementById('app'),prog=document.getElementById('prog');
+let queue=[],pos=0,round=1,firstTry={},wrongThisRound=[],started=Date.now();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const send=(p,d)=>{try{const L=JSON.parse(localStorage.getItem('navi_log')||'[]');L.push({p,...d,t:new Date().toISOString()});localStorage.setItem('navi_log',JSON.stringify(L))}catch(e){}if(location.protocol==='https:')return;try{fetch('/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(e){}};
+const esc=s=>s.replace(/</g,'&lt;');
+function start(){queue=ITEMS.map(i=>i.id);pos=0;round=1;firstTry={};wrongThisRound=[];started=Date.now();send('inicio',{alumno:'Yehuda',tema:'Shoftim 1-5'});show()}
+function setProg(){prog.innerHTML=`<span class="ltr">${pos+1} / ${queue.length}</span>`+(round>1?` · סבב ${round}`:'')}
+function show(){
+ if(pos>=queue.length) return endRound();
+ setProg();const it=ITEMS[queue[pos]];
+ let h=`<div class="card"><div class="ctx"><b>רקע</b>${esc(it.ctx)}</div><div class="qn">שאלה ${it.n} מתוך 17</div><div class="q">${esc(it.q)}</div>`;
+ if(it.type==='order'){
+  h+=`<div id="opts">`+shuffle(it.a.map((t,k)=>({t,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join('')+`</div><div class="row"><button class="btn ghost" id="reset">להתחיל מחדש</button><button class="btn ghost" id="idk">לא יודע</button></div>`;
+ }else{
+  h+=`<div id="opts">`+shuffle(it.a.map((t,k)=>({t,k}))).map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join('')+`</div><div class="row"><button class="btn ghost" id="idk">לא יודע</button></div>`;
+ }
+ h+=`<div id="fb"></div></div>`;app.innerHTML=h;window.scrollTo(0,0);
+ const btns=[...app.querySelectorAll('.opt')];
+ if(it.type==='order'){
+  let seq=[];
+  btns.forEach(b=>b.onclick=()=>{if(b.disabled)return;seq.push(+b.dataset.k);b.disabled=true;b.insertAdjacentHTML('afterbegin',`<span class="num">${seq.length}</span>`);
+   if(seq.length===4){const ok=seq.every((v,i)=>v===i);finish(it,ok,seq.join(','),btns)}});
+  document.getElementById('reset').onclick=()=>show();
+ }else{
+  btns.forEach(b=>b.onclick=()=>finish(it,b.dataset.k==='0',it.a[+b.dataset.k],btns,b));
+ }
+ document.getElementById('idk').onclick=()=>finish(it,false,'לא יודע',btns);
+}
+function finish(it,ok,chosen,btns,clicked){
+ btns.forEach(b=>b.disabled=true);
+ if(it.type==='order'){btns.forEach(b=>{b.classList.add(ok?'ok':'bad')})}
+ else{btns.forEach(b=>{if(b.dataset.k==='0')b.classList.add('ok')});if(clicked&&!ok)clicked.classList.add('bad')}
+ if(!(it.id in firstTry))firstTry[it.id]=ok;
+ if(!ok)wrongThisRound.push(it.id);
+ send('respuesta',{alumno:'Yehuda',ronda:round,pregunta:it.n,texto:it.q,correcta:ok,eligio:chosen});
+ const right=it.type==='order'?it.a.map((t,i)=>`${i+1}. ${esc(t)}`).join('<br>'):esc(it.a[0]);
+ document.getElementById('fb').innerHTML=ok
+  ?`<div class="fb ok"><h3>✅ נכון! כל הכבוד</h3>${esc(it.why)}<div class="src">מקור: ${it.src}</div></div>`
+  :`<div class="fb bad"><h3>❌ לא נכון. התשובה הנכונה:</h3><b>${right}</b><p><b>למה?</b> ${esc(it.why)}</p><div class="src">מקור: ${it.src}</div></div>`;
+ document.getElementById('fb').insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" id="next">הבא ←</button></div>`);
+ const nx=document.getElementById('next');nx.onclick=()=>{pos++;show()};nx.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function endRound(){
+ const total=ITEMS.length,first=Object.values(firstTry).filter(Boolean).length;
+ prog.innerHTML='סיום סבב';
+ if(round===1)send('final',{alumno:'Yehuda',correctas_primer_intento:first,total,minutos:Math.round((Date.now()-started)/60000)});
+ let h=`<div class="card" style="text-align:center"><h2>${wrongThisRound.length?'כמעט! 💪':'מעולה! 🏆'}</h2><div>בפעם הראשונה ענית נכון על</div><div class="big">${first} / ${total}</div>`;
+ if(wrongThisRound.length){
+  const uniq=[...new Set(wrongThisRound)];
+  h+=`</div><div class="card"><h3>שאלות לתרגל שוב (<span class="ltr">${uniq.length}</span>):</h3><ul class="wr">${uniq.map(i=>`<li>שאלה ${ITEMS[i].n}: ${esc(ITEMS[i].q)}</li>`).join('')}</ul><div class="row"><button class="btn" id="again">לתרגל רק את הטעויות</button><button class="btn ghost" id="all">להתחיל הכל מההתחלה</button></div></div>`;
+  app.innerHTML=h;
+  document.getElementById('again').onclick=()=>{queue=shuffle(uniq);pos=0;round++;wrongThisRound=[];show()};
+ }else{
+  h+=`<p>ענית נכון על הכל! אתה מוכן למבחן 🎉</p><div class="tip">טיפ: במבחן התשובות נכתבות במילים שלך. נסה להגיד כל תשובה בקול בלי לראות את האפשרויות.</div><div class="row" style="justify-content:center"><button class="btn" id="all">עוד סבב מההתחלה</button></div></div>`;
+  app.innerHTML=h;send('completo',{alumno:'Yehuda',rondas:round});
+ }
+ document.getElementById('all').onclick=start;
+}
+app.innerHTML=`<div class="card"><h2>שלום יהודה! 👋</h2><p>נעבור על כל 17 השאלות לחזרה של שופטים פרקים א–ה.</p><p>לכל שאלה יש <b>רקע</b> קצר שעוזר להיזכר בסיפור, ואחר כך בוחרים תשובה.<br>אם טעית, תראה את התשובה הנכונה ולמה.</p><p>בסוף נתרגל שוב רק את מה שטעית, עד שהכל נכון ✅</p><div class="row"><button class="btn" id="go">מתחילים!</button></div></div>`;
+document.getElementById('go').onclick=start;
+</script>
+</body>
+</html>
